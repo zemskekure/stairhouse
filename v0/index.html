@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ST AIR HOUSE</title>
+  <style>
+    @font-face {
+      font-family: 'BC Orion';
+      src: url('../fonts/BC Orion Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'BC Orion';
+      src: url('../fonts/BC Orion Italic.otf') format('opentype');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      background: #fff;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .hero-logo {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.85;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .hero-logo .line {
+      display: flex;
+      align-items: baseline;
+      font-family: 'BC Orion', 'Arial Black', sans-serif;
+      font-weight: 400;
+      font-size: clamp(80px, 18vw, 280px);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: #000;
+      position: relative;
+    }
+
+    .hero-logo .line-1 {
+      gap: 0;
+    }
+
+    .hero-logo .line-2 {
+      margin-top: -0.02em;
+    }
+
+    /* The art object sits between ST and AIR */
+    .hero-object {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      /* Positioned between the two lines, centered on the gap */
+      top: 50%;
+      left: 50%;
+      transform: translate(-72%, -55%);
+    }
+
+    .hero-object img {
+      height: clamp(120px, 28vw, 420px);
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 24px rgba(0,0,0,0.08));
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hero-object img.fade-out {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+    }
+
+    .hero-object img.fade-in {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Navigation dots */
+    .hero-dots {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .hero-dots .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ccc;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      padding: 0;
+    }
+
+    .hero-dots .dot.active {
+      background: #000;
+      transform: scale(1.2);
+    }
+
+    .hero-dots .dot:hover {
+      background: #666;
+    }
+
+    /* Top nav */
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 40px;
+      z-index: 10;
+      font-family: 'BC Orion', 'Helvetica Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #000;
+    }
+
+    .nav a {
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .nav a:hover {
+      opacity: 0.5;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-brand {
+      font-size: 14px;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-brand">St Air House</div>
+    <div class="nav-links">
+      <a href="#">Work</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-logo">
+      <div class="line line-1">
+        <span>ST</span><span style="letter-spacing: 0.15em;">&nbsp;</span><span>AIR</span>
+      </div>
+      <div class="line line-2">
+        <span>HOUSE</span>
+      </div>
+
+      <!-- Art object overlay between ST and AIR -->
+      <div class="hero-object" id="heroObject">
+        <img src="../transparent_pngs/final/page2_house_3d.png" alt="ST AIR HOUSE" class="fade-in" id="heroImg">
+      </div>
+    </div>
+
+    <!-- Carousel dots -->
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <script>
+    const images = [
+      { src: '../transparent_pngs/final/page1_house_sketch.png', alt: 'House sketch' },
+      { src: '../transparent_pngs/final/page2_house_3d.png', alt: 'House 3D' },
+      { src: '../transparent_pngs/final/page3_house_front.png', alt: 'House front' },
+      { src: '../transparent_pngs/final/page4_staircase.png', alt: 'Staircase' },
+      { src: '../transparent_pngs/final/page5_blue_spiral.png', alt: 'Blue spiral' },
+      { src: '../transparent_pngs/final/page6_orange_spiral.png', alt: 'Orange spiral' },
+      { src: '../transparent_pngs/final/page7_patterned_spiral.png', alt: 'Patterned spiral' },
+      { src: '../transparent_pngs/final/page8_stacked_stones.png', alt: 'Stacked stones' },
+      { src: '../transparent_pngs/final/page9_cloud_doodle.png', alt: 'Cloud doodle' },
+    ];
+
+    let current = 1; // start on house 3d
+    let autoInterval;
+    const heroImg = document.getElementById('heroImg');
+    const dotsContainer = document.getElementById('heroDots');
+
+    // Preload all images
+    images.forEach(({ src }) => {
+      const img = new Image();
+      img.src = src;
+    });
+
+    // Create dots
+    images.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === current ? ' active' : '');
+      dot.setAttribute('aria-label', `Show image ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    function updateDots() {
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === current);
+      });
+    }
+
+    function goTo(index) {
+      if (index === current) return;
+      heroImg.classList.remove('fade-in');
+      heroImg.classList.add('fade-out');
+
+      setTimeout(() => {
+        current = index;
+        heroImg.src = images[current].src;
+        heroImg.alt = images[current].alt;
+        heroImg.classList.remove('fade-out');
+        heroImg.classList.add('fade-in');
+        updateDots();
+      }, 300);
+
+      resetAuto();
+    }
+
+    function next() {
+      goTo((current + 1) % images.length);
+    }
+
+    function resetAuto() {
+      clearInterval(autoInterval);
+      autoInterval = setInterval(next, 4000);
+    }
+
+    resetAuto();
+  </script>
+</body>
+</html>
