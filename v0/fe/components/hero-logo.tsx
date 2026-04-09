@@ -3,15 +3,17 @@
 import { useEffect, useRef, useCallback, useState } from "react"
 import { motion } from "framer-motion"
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ""
+
 const PORTAL_IMAGES = [
-  "/imgs/bialetti.png",
-  "/imgs/ilu1.png",
-  "/imgs/kaminek.png",
-  "/imgs/ilu2.png",
-  "/imgs/kamen.png",
-  "/imgs/ilu3.png",
-  "/imgs/ilu4.png",
-  "/imgs/ilu5.png",
+  `${BASE}/imgs/bialetti.png`,
+  `${BASE}/imgs/ilu1.png`,
+  `${BASE}/imgs/kaminek.png`,
+  `${BASE}/imgs/ilu2.png`,
+  `${BASE}/imgs/kamen.png`,
+  `${BASE}/imgs/ilu3.png`,
+  `${BASE}/imgs/ilu4.png`,
+  `${BASE}/imgs/ilu5.png`,
 ]
 
 // Physics-based: each click adds velocity, friction slows it down
